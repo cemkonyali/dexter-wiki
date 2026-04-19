@@ -1,0 +1,70 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  body {
+    @apply bg-neutral-950 text-neutral-200;
+    font-family: 'Crimson Text', serif;
+  }
+
+  h1, h2, h3 {
+    font-family: 'Special Elite', serif;
+  }
+}
+
+@layer utilities {
+  .blood-drip {
+    position: relative;
+  }
+  .blood-drip::after {
+    content: '';
+    position: absolute;
+    bottom: -8px;
+    left: 0;
+    width: 100%;
+    height: 8px;
+    background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 10'%3E%3Cellipse cx='10' cy='2' rx='3' ry='2' fill='%23c21212'/%3E%3Cellipse cx='30' cy='2' rx='4' ry='2' fill='%23c21212'/%3E%3Cellipse cx='55' cy='2' rx='2.5' ry='2' fill='%23c21212'/%3E%3Cellipse cx='75' cy='2' rx='3.5' ry='2' fill='%23c21212'/%3E%3Cellipse cx='92' cy='2' rx='2' ry='2' fill='%23c21212'/%3E%3C/svg%3E") repeat-x;
+  }
+
+  .text-shadow-red {
+    text-shadow: 0 0 20px rgba(194, 18, 18, 0.6);
+  }
+
+  .card-hover {
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+  }
+  .card-hover:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 8px 30px rgba(194, 18, 18, 0.25);
+  }
+
+  .scrollbar-dark::-webkit-scrollbar {
+    width: 6px;
+  }
+  .scrollbar-dark::-webkit-scrollbar-track {
+    background: #111;
+  }
+  .scrollbar-dark::-webkit-scrollbar-thumb {
+    background: #c21212;
+    border-radius: 3px;
+  }
+}
+
+/* Fade-in animation */
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(16px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+.animate-fadeIn {
+  animation: fadeIn 0.5s ease forwards;
+}
+
+/* Blood pulse on logo */
+@keyframes bloodPulse {
+  0%, 100% { color: #c21212; }
+  50%       { color: #e51c1c; text-shadow: 0 0 24px rgba(229,28,28,0.8); }
+}
+.animate-bloodPulse {
+  animation: bloodPulse 3s ease-in-out infinite;
+}
